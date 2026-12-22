@@ -122,6 +122,7 @@ section{padding-block:0 clamp(56px,7vw,96px)}
 .fp .media .kpis{flex:1}
 .fp .media .kpi{padding:12px 10px 12px 14px}
 .fp .media .kpi .v{font-size:clamp(1rem,1.3vw,1.12rem)}
+.fp .media:has(.k4) img{height:136px}
 .kpi{background:var(--panel2);padding:12px 14px;min-width:0;display:flex;flex-direction:column;justify-content:center}
 .kpi .v{font-family:var(--f-display);font-weight:700;font-size:clamp(1.1rem,1.7vw,1.35rem);line-height:1.15;color:var(--text);white-space:nowrap}
 .kpi .v .ar{color:var(--c);margin:0 .14em;font-weight:500}
@@ -249,6 +250,8 @@ footer{padding:0 0 calc(24px + env(safe-area-inset-bottom,0px));color:var(--dim)
   .fp .me{grid-template-columns:1fr;gap:2px}
   .fp .media .kpis.k4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .kpi{padding:10px 10px}
+  .fp .media .kpi{padding:8px 10px}
+  .fp .media .kpi .k{line-height:1.35}
   .op{padding:18px}
   .op .kpis.k4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tl li{grid-template-columns:1fr;gap:2px;padding:11px 0 11px 18px}
@@ -450,20 +453,20 @@ footer{padding:0 0 calc(24px + env(safe-area-inset-bottom,0px));color:var(--dim)
         <div class="media">
           <img src="img/fitout.jpg" width="1400" height="742" loading="lazy" decoding="async" alt="FitOut Monitor 실제 화면: 선박 의장자재 종합 대시보드">
           <div class="kpis k4">
-            <div class="kpi"><div class="v num"><span data-count="32">32</span><small>일</small></div><div class="k">개발 전담 기간</div></div>
-            <div class="kpi"><div class="v num"><span data-count="5">5</span><small>단계</small></div><div class="k">상태 우선순위 판정</div></div>
-            <div class="kpi"><div class="v num"><span data-count="4">4</span><small>개 화면</small></div><div class="k">대시보드 · 입고 · 창고 · 불출</div></div>
-            <div class="kpi"><div class="v num">중복<span class="ar">→</span>0</div><div class="k">자재당 대표 상태 1개</div></div>
+            <div class="kpi"><div class="v num"><span data-count="32">32</span><small>Days</small></div><div class="k">개발 전담 기간</div></div>
+            <div class="kpi"><div class="v">5-Step<small>Workflow</small></div><div class="k">발주 → 입고 → 검수 → 보관 → 불출</div></div>
+            <div class="kpi"><div class="v num"><span data-count="4">4</span><small>Screens</small></div><div class="k">대시보드 · 입고 · 창고 · 불출</div></div>
+            <div class="kpi"><div class="v">중복 집계 해결</div><div class="k">자재당 대표 상태 1개 기준으로 KPI 집계</div></div>
           </div>
         </div>
         <div class="body">
           <div class="top"><span class="idx">PROJECT 03</span><span class="cat">MATERIAL MANAGEMENT · MANUFACTURING DX</span></div>
           <h3 id="p3">FitOut Monitor</h3>
-          <p class="desc">선박 의장자재의 입고 → 검수 → 보관 → 불출을 하나의 화면 흐름으로 관리하는 자재관리 대시보드입니다.</p>
+          <p class="desc">선박 의장자재의 발주부터 불출까지 흐름을 하나의 프로그램에서 관리하는 자재관리 대시보드입니다.</p>
           <p class="me"><b>MY ROLE</b><span>C# 기반 데이터 연동, 상태 집계 로직 및 대시보드 개발을 전담했습니다.</span></p>
           <p class="meta">2026.07 – 08 · 한화오션 DX 교육 · TEAM PROJECT</p>
           <div class="foot">
-            <ul class="tags"><li class="tag">C#</li><li class="tag">WinForms</li><li class="tag">ClosedXML</li></ul>
+            <ul class="tags"><li class="tag">C#</li><li class="tag">WinForms</li><li class="tag">ClosedXML</li><li class="tag">GDI+</li></ul>
             <a class="cta" href="fitout/">VIEW CASE STUDY <span aria-hidden="true">→</span></a>
           </div>
         </div>
