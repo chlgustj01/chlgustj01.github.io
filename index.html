@@ -152,6 +152,57 @@ section{padding-block:0 clamp(56px,7vw,96px)}
 .r2 .bar{height:7px;border-radius:4px;background:rgba(109,255,168,.12);overflow:hidden;max-width:320px}
 .r2 .bar i{display:block;height:100%;width:94.7%;background:linear-gradient(90deg,rgba(109,255,168,.4),var(--semi));border-radius:4px}
 
+/* ── FEATURED (story card: 문제 → 이유 → 행동 → 결과) ── */
+.sc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-areas:"head head" "viz story" "foot foot";gap:16px 28px;padding:22px 26px 20px 28px;position:relative;overflow:hidden;border-color:var(--line2)}
+.sc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c);box-shadow:0 0 14px var(--c)}
+.sh{grid-area:head;display:flex;flex-direction:column;gap:6px}
+.pn{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-family:var(--f-mono);font-size:.75rem;letter-spacing:.08em;color:var(--sub)}
+.pn span{color:var(--c);letter-spacing:.16em}
+.pn em{font-style:normal;color:var(--dim);font-size:.6875rem;margin-left:auto}
+.sh h3{font-size:clamp(1.25rem,2.1vw,1.6rem);font-weight:700;line-height:1.35}
+.sh .one{color:var(--sub);font-size:.95rem}
+.viz{grid-area:viz;margin:0;background:#04121a;border:1px solid var(--line);border-radius:10px;padding:12px 12px 8px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.viz svg{width:100%;height:auto;max-height:250px;display:block}
+.viz figcaption{font-family:var(--f-mono);font-size:.625rem;letter-spacing:.04em;color:var(--dim);margin-top:6px}
+.story{grid-area:story;margin:0;display:grid;align-content:center;gap:0}
+.story div{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.story div:last-child{border-bottom:0}
+.story dt{font-family:var(--f-mono);font-size:.6875rem;letter-spacing:.12em;color:var(--dim);padding-top:3px}
+.story div:nth-child(3) dt,.story div:nth-child(4) dt{color:var(--c)}
+.story dd{margin:0;font-size:.92rem;line-height:1.6;color:var(--text)}
+.story div:nth-child(4) dd{font-weight:600}
+.sf{grid-area:foot;display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;padding-top:14px;border-top:1px solid var(--line)}
+.kp{list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;min-width:0}
+.kp li{display:flex;flex-direction:column;min-width:0}
+.kp b{font-family:var(--f-display);font-size:1.12rem;color:var(--text);white-space:nowrap}
+.kp b i{font-style:normal;color:var(--c);margin:0 .15em}
+.kp li>span{font-size:.72rem;color:var(--dim);line-height:1.4}
+.kp li:first-child>span{max-width:250px}
+.team{display:flex;flex-direction:column;gap:6px;padding:8px 12px;border:1px dashed var(--line2);border-radius:8px}
+.tl2{font-family:var(--f-mono);font-size:.625rem;letter-spacing:.1em;color:var(--dim)}
+.thumb{position:relative;flex:none;width:132px;border-radius:7px;overflow:hidden;border:1px solid var(--line2);text-decoration:none}
+.thumb img{width:100%;height:74px;object-fit:cover;object-position:center 30%}
+.thumb span{position:absolute;left:6px;bottom:5px;font-family:var(--f-mono);font-size:.5625rem;letter-spacing:.08em;color:var(--text);background:rgba(2,7,10,.78);padding:2px 6px;border-radius:4px}
+.thumb:hover{border-color:var(--c)}
+.sf .go{margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:10px 14px}
+.sf .cta{border-color:var(--c);color:var(--c);background:color-mix(in srgb,var(--c) 9%,transparent);padding:10px 15px;font-size:.75rem}
+.sf .cta:hover{box-shadow:0 0 24px -6px var(--c)}
+@media (max-width:980px){
+  .sc{grid-template-columns:1fr;grid-template-areas:"head" "viz" "story" "foot";padding:20px 18px 18px 20px}
+  .viz{max-width:560px}
+}
+@media (max-width:600px){
+  .pn em{margin-left:0;flex-basis:100%}
+  .story div{grid-template-columns:1fr;gap:2px;padding:9px 0}
+  .story dt{padding-top:0}
+  .sf{gap:12px}
+  .sf .go{margin-left:0;justify-content:flex-start;width:100%}
+  .kp{gap:8px 18px}
+  .kp li:first-child>span{max-width:none}
+  .thumb{width:112px}
+  .thumb img{height:63px}
+}
+
 /* ── OTHER ── */
 .other{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .op{padding:20px 22px;display:flex;flex-direction:column;gap:12px;border-top:2px solid var(--c)}
@@ -202,7 +253,7 @@ section{padding-block:0 clamp(56px,7vw,96px)}
 .ct .links{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .ct code{font-family:var(--f-mono);font-size:.9rem;padding:10px 14px;border:1px solid var(--line2);border-radius:8px;user-select:all;background:var(--bg2)}
 .ct button{cursor:pointer;font:inherit}
-footer{padding:0 0 calc(24px + env(safe-area-inset-bottom,0px));color:var(--dim);font-family:var(--f-mono);font-size:.6875rem;letter-spacing:.1em}
+body>footer{padding:0 0 calc(24px + env(safe-area-inset-bottom,0px));color:var(--dim);font-family:var(--f-mono);font-size:.6875rem;letter-spacing:.1em}
 
 /* ── 등장 애니메이션 (보조 수준) ── */
 .rv{opacity:1}
@@ -399,77 +450,181 @@ footer{padding:0 0 calc(24px + env(safe-area-inset-bottom,0px));color:var(--dim)
     <div class="sec-h rv">
       <p class="eb">02 · FEATURED PROJECTS</p>
       <h2 id="fpTitle">대표 프로젝트</h2>
+      <p>문제 → 이유 → 행동 → 결과 순서로 요약했습니다. 실제 프로그램 화면과 시연은 각 케이스 스터디에서 확인할 수 있습니다.</p>
     </div>
 
     <div class="feat">
-      <article class="card fp rv" style="--c:var(--semi)" aria-labelledby="p1">
-        <div class="media">
-          <div class="r2" aria-hidden="true">
-            <span class="lb">THICKNESS – VTH REGRESSION</span>
-            <div class="big num">94.7<small>% R²</small></div>
-            <div class="bar"><i></i></div>
-          </div>
-          <div class="kpis">
-            <div class="kpi"><div class="v num"><span data-count="94.7" data-dec="1">94.7</span><small>%</small></div><div class="k">R² · Thickness–Vth</div></div>
-            <div class="kpi"><div class="v num">Lot 1–16</div><div class="k">분석 범위</div></div>
-            <div class="kpi"><div class="v num">p &gt; 0.05</div><div class="k">1-sample t-test</div></div>
-          </div>
-        </div>
-        <div class="body">
-          <div class="top"><span class="idx">PROJECT 01</span><span class="cat">SEMICONDUCTOR · PROCESS DATA</span></div>
-          <h3 id="p1">Furnace Process Data Analysis</h3>
-          <p class="desc">Furnace Lot 1~16의 Thickness · Vth · TC · MFC를 분석하여 wafer 위치별 품질 패턴을 확인하고 Center 영역의 Thickness · Vth 동시 저하 원인 가설을 도출했습니다.</p>
-          <p class="meta">2025.12 · 반도체 Data Science 과정 · TEAM PROJECT</p>
-          <div class="foot">
+      <!-- PROJECT 01 · FURNACE : 관찰 → 원인 가설 -->
+      <article class="card sc rv" style="--c:var(--semi)" aria-labelledby="p1">
+        <header class="sh">
+          <p class="pn"><span>PROJECT 01</span>Furnace Process Data Analysis<em>2025.12 · 반도체 Data Science 과정 · TEAM</em></p>
+          <h3 id="p1">데이터를 비교해 공정 이상 원인을 좁히다</h3>
+          <p class="one">반도체 웨이퍼의 두께와 전기적 특성 데이터를 비교해 품질 편차의 원인을 분석한 프로젝트입니다.</p>
+        </header>
+        <figure class="viz" aria-label="분석 흐름 도식: 퍼니스 안 Top·Center·Bottom 위치 중 Center에서 두께와 Vth가 함께 낮아지는 패턴을 찾아 원인 가설로 연결">
+          <svg viewBox="0 0 400 240" aria-hidden="true" font-family="IBM Plex Sans KR, sans-serif">
+            <defs><marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#6dffa8"/></marker></defs>
+            <text x="8" y="14" fill="#86aaa4" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1">FURNACE 안 웨이퍼 위치</text>
+            <rect x="54" y="24" width="100" height="206" rx="12" fill="#04121a" stroke="rgba(63,245,214,.3)"/>
+            <rect x="60" y="94" width="88" height="66" rx="6" fill="rgba(109,255,168,.14)" stroke="#6dffa8"/>
+            <g stroke="rgba(227,255,250,.28)" stroke-width="2">
+              <path d="M68 36H140M68 46H140M68 56H140M68 66H140M68 76H140"/>
+              <path d="M68 172H140M68 182H140M68 192H140M68 202H140M68 212H140"/>
+            </g>
+            <g stroke="#6dffa8" stroke-width="2"><path d="M68 106H140M68 116H140M68 126H140M68 136H140M68 146H140"/></g>
+            <g font-family="JetBrains Mono, monospace" font-size="10" text-anchor="end" fill="#86aaa4">
+              <text x="48" y="60">TOP</text><text x="48" y="131" fill="#6dffa8" font-weight="600">CENTER</text><text x="48" y="196">BOTTOM</text>
+            </g>
+            <path d="M154 127 C172 127 176 150 196 150" fill="none" stroke="#6dffa8" stroke-dasharray="3 4" marker-end="url(#a1)"/>
+            <g font-size="11.5">
+              <rect x="200" y="22" width="192" height="40" rx="7" fill="#071a1d" stroke="rgba(63,245,214,.35)"/>
+              <text x="212" y="39" fill="#e3fffa" font-weight="600">① 위치별 품질 편차</text><text x="212" y="54" fill="#86aaa4" font-size="10">위치마다 두께·Vth가 다름</text>
+              <rect x="200" y="76" width="192" height="40" rx="7" fill="#071a1d" stroke="rgba(63,245,214,.35)"/>
+              <text x="212" y="93" fill="#e3fffa" font-weight="600">② Lot·위치별 데이터 비교</text><text x="212" y="108" fill="#86aaa4" font-size="10">Lot 1–16 · t-test · 회귀분석</text>
+              <rect x="200" y="130" width="192" height="40" rx="7" fill="rgba(109,255,168,.12)" stroke="#6dffa8"/>
+              <text x="212" y="147" fill="#6dffa8" font-weight="600">③ Center 동시 저하 발견</text><text x="212" y="162" fill="#b4cfcb" font-size="10">두께와 Vth가 함께 낮아짐</text>
+              <rect x="200" y="184" width="192" height="40" rx="7" fill="#071a1d" stroke="rgba(63,245,214,.35)"/>
+              <text x="212" y="201" fill="#e3fffa" font-weight="600">④ 원인 가설 도출</text><text x="212" y="216" fill="#86aaa4" font-size="10">가열 구역(heating zone) 관련</text>
+            </g>
+            <g stroke="#6dffa8" stroke-width="1.2" fill="none"><path d="M296 62V74" marker-end="url(#a1)"/><path d="M296 116V128" marker-end="url(#a1)"/><path d="M296 170V182" marker-end="url(#a1)"/></g>
+          </svg>
+          <figcaption>분석 흐름 개념도 · 실제 측정값을 그린 그래프가 아닙니다</figcaption>
+        </figure>
+        <dl class="story">
+          <div><dt>PROBLEM</dt><dd>웨이퍼 위치에 따라 산화막 두께(Thickness)와 문턱전압(Vth, 소자가 켜지는 전압)이 달랐습니다.</dd></div>
+          <div><dt>WHY</dt><dd>원인을 모르면 어느 공정 조건이나 설비 영역을 먼저 점검해야 할지 정할 수 없습니다.</dd></div>
+          <div><dt>ACTION</dt><dd>팀에서 Lot 1~16 데이터로 두께–Vth 관계, 공정 변수의 목표값 차이, 위치별 패턴을 비교했습니다.</dd></div>
+          <div><dt>FINDING</dt><dd>Center 영역에서 두께와 Vth가 함께 낮아지는 패턴을 찾아 설비·위치 관련 원인 가설을 세웠습니다.</dd></div>
+        </dl>
+        <footer class="sf">
+          <ul class="kp">
+            <li><b class="num">R² 94.7%</b><span>두께로 Vth 변동을 설명하는 정도 (회귀 설명력 · 개선율 아님)</span></li>
+            <li><b class="num">Lot 1–16</b><span>분석 범위</span></li>
+            <li><b class="num">p &gt; 0.05</b><span>1-sample t-test · 공정 변수 유의차 없음</span></li>
+          </ul>
+          <div class="go">
             <ul class="tags"><li class="tag">Minitab</li><li class="tag">Excel</li><li class="tag">Regression</li><li class="tag">t-test</li></ul>
             <span class="nolink">상세 페이지 없음 · 카드 요약</span>
           </div>
-        </div>
+        </footer>
       </article>
 
-      <article class="card fp rv" style="--c:var(--ship)" aria-labelledby="p2">
-        <div class="media">
-          <img src="img/pipeguide.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="PipeGuide Digital Twin 실제 화면: 선박 배관 3D 모델">
-          <div class="kpis">
-            <div class="kpi"><div class="v num">22.3<span class="ar">→</span>20.8<small>m</small></div><div class="k">배관 전체 길이</div></div>
-            <div class="kpi"><div class="v num">10<span class="ar">→</span>8</div><div class="k">Elbows</div></div>
-            <div class="kpi"><div class="v num">22<span class="ar">→</span>273<small>mm</small></div><div class="k">Clearance</div></div>
+      <!-- PROJECT 02 · PIPEGUIDE : 업무 흐름 재설계 -->
+      <article class="card sc rv" style="--c:var(--ship)" aria-labelledby="p2">
+        <header class="sh">
+          <p class="pn"><span>PROJECT 02</span>PipeGuide Digital Twin<em>2026.10 – 11 · DX 교육 최종 프로젝트 · TEAM · 화면 구조 담당</em></p>
+          <h3 id="p2">분산된 설계 기능을 하나의 업무 흐름으로 연결하다</h3>
+          <p class="one">설계 변경이 배관에 미치는 영향을 3D 화면에서 검토하는 선박 설계 지원 시스템입니다.</p>
+        </header>
+        <figure class="viz" aria-label="화면 구조 비교: 기능별 탭 7개를 도면 분석, 변경 영향, 경로 개선 3단계로 다시 묶음">
+          <svg viewBox="0 0 400 240" aria-hidden="true" font-family="IBM Plex Sans KR, sans-serif">
+            <defs><marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#3fd2ff"/></marker></defs>
+            <g font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1"><text x="8" y="14" fill="#86aaa4">BEFORE · 기능별 탭 7개</text><text x="250" y="14" fill="#3fd2ff">AFTER · 업무 순서 3단계</text></g>
+            <g font-size="11" fill="#b4cfcb">
+              <g fill="#071a1d" stroke="rgba(227,255,250,.22)">
+                <rect x="8" y="26" width="132" height="24" rx="5"/><rect x="8" y="56" width="132" height="24" rx="5"/><rect x="8" y="86" width="132" height="24" rx="5"/><rect x="8" y="116" width="132" height="24" rx="5"/><rect x="8" y="146" width="132" height="24" rx="5"/><rect x="8" y="176" width="132" height="24" rx="5"/><rect x="8" y="206" width="132" height="24" rx="5"/>
+              </g>
+              <text x="20" y="42">프로젝트</text><text x="20" y="72">도면 업로드</text><text x="20" y="102">P&amp;ID 분석</text><text x="20" y="132">3D 생성</text><text x="20" y="162">불일치 검사</text><text x="20" y="192">국소 재설계</text><text x="20" y="222">결과 비교</text>
+            </g>
+            <g fill="none" stroke="#3fd2ff" stroke-width="1.2" opacity=".75">
+              <path d="M140 38 C190 38 200 38 248 38" stroke-dasharray="2 4" opacity=".5"/>
+              <path d="M140 68 C192 68 200 86 248 86"/><path d="M140 98 C192 98 200 86 248 86"/><path d="M140 128 C192 128 200 86 248 86"/>
+              <path d="M140 158 C192 158 200 142 248 142"/>
+              <path d="M140 188 C192 188 200 200 248 200"/><path d="M140 218 C192 218 200 200 248 200"/>
+            </g>
+            <rect x="250" y="28" width="142" height="20" rx="5" fill="none" stroke="rgba(227,255,250,.25)" stroke-dasharray="3 3"/>
+            <text x="262" y="42" fill="#86aaa4" font-size="10.5">프로젝트 · 그대로 유지</text>
+            <g>
+              <rect x="250" y="62" width="142" height="48" rx="7" fill="rgba(63,210,255,.12)" stroke="#3fd2ff"/>
+              <rect x="250" y="122" width="142" height="40" rx="7" fill="rgba(63,210,255,.12)" stroke="#3fd2ff"/>
+              <rect x="250" y="176" width="142" height="48" rx="7" fill="rgba(63,210,255,.12)" stroke="#3fd2ff"/>
+            </g>
+            <g font-size="12" fill="#e3fffa" font-weight="600"><text x="262" y="82">01 도면 분석</text><text x="262" y="140">02 변경 영향</text><text x="262" y="196">03 경로 개선</text></g>
+            <g font-size="10" fill="#86aaa4"><text x="262" y="99">업로드 · 정보 추출 · 3D</text><text x="262" y="155">영향 추적 · 문제 검토</text><text x="262" y="213">후보 생성 · 좌우 3D 비교</text></g>
+            <g stroke="#3fd2ff" stroke-width="1.2" fill="none"><path d="M380 110V120" marker-end="url(#a2)"/><path d="M380 162V174" marker-end="url(#a2)"/></g>
+          </svg>
+          <figcaption>상세 페이지의 초기·최종 버전 화면 비교 기준 · 실제 화면은 케이스 스터디에서</figcaption>
+        </figure>
+        <dl class="story">
+          <div><dt>PROBLEM</dt><dd>기능이 7개 탭에 흩어져 있어, 처음 쓰는 사람은 어디서 시작해 어떤 순서로 작업할지 알기 어려웠습니다.</dd></div>
+          <div><dt>WHY</dt><dd>도면 분석 · 설계 변경 · 간섭 검토 · 경로 개선이 끊겨 있으면 변경 전후의 영향을 이어서 확인할 수 없습니다.</dd></div>
+          <div><dt>MY ACTION</dt><dd>기존 기능을 설계자의 업무 순서대로 다시 묶은 3단계 화면 구조를 설계·구현했습니다 (담당 모듈 7개 · 약 2,300줄).</dd></div>
+          <div><dt>RESULT</dt><dd>탭 7개 → 업무 단계 3개, 상단 메뉴 2줄 → 1줄. 설계 변경 전후를 좌우 3D로 비교하는 검토 화면을 만들었습니다.</dd></div>
+        </dl>
+        <footer class="sf">
+          <a class="thumb" href="pipeguide/"><img src="img/pipeguide.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="PipeGuide Digital Twin 실제 화면: 선박 배관 3D 모델"><span>실제 화면</span></a>
+          <div class="team">
+            <p class="tl2">TEAM · 프로젝트 전체 배관 경로 개선 사례</p>
+            <ul class="kp">
+              <li><b class="num">22.3<i>→</i>20.8m</b><span>배관 길이</span></li>
+              <li><b class="num">10<i>→</i>8</b><span>Elbow (꺾임)</span></li>
+              <li><b class="num">22<i>→</i>273mm</b><span>Clearance (이격)</span></li>
+            </ul>
           </div>
-        </div>
-        <div class="body">
-          <div class="top"><span class="idx">PROJECT 02</span><span class="cat">SHIP DESIGN · MANUFACTURING DX</span></div>
-          <h3 id="p2">PipeGuide Digital Twin</h3>
-          <p class="desc">P&amp;ID 분석부터 설계 변경 영향 검토와 경로 개선을 하나의 업무 흐름으로 연결한 선박 설계 지원 시스템입니다.</p>
-          <p class="me"><b>MY ROLE</b><span>복잡하게 분산된 기능을 업무 흐름 중심으로 재구성하고 UI/UX 및 비교 화면을 설계했습니다.</span></p>
-          <p class="meta">2026.10 – 11 · DX 교육 최종 프로젝트 · TEAM</p>
-          <div class="foot">
+          <div class="go">
             <ul class="tags"><li class="tag">JavaScript</li><li class="tag">Three.js</li><li class="tag">UI/UX</li></ul>
-            <a class="cta" href="pipeguide/">VIEW CASE STUDY <span aria-hidden="true">→</span></a>
+            <a class="cta" href="pipeguide/">CASE STUDY · 시연 보기 <span aria-hidden="true">→</span></a>
           </div>
-        </div>
+        </footer>
       </article>
 
-      <article class="card fp rv" style="--c:var(--data)" aria-labelledby="p3">
-        <div class="media">
-          <img src="img/fitout.jpg" width="1400" height="742" loading="lazy" decoding="async" alt="FitOut Monitor 실제 화면: 선박 의장자재 종합 대시보드">
-          <div class="kpis k4">
-            <div class="kpi"><div class="v num"><span data-count="32">32</span><small>Days</small></div><div class="k">개발 전담 기간</div></div>
-            <div class="kpi"><div class="v">5-Step<small>Workflow</small></div><div class="k">발주 → 입고 → 검수 → 보관 → 불출</div></div>
-            <div class="kpi"><div class="v num"><span data-count="4">4</span><small>Screens</small></div><div class="k">대시보드 · 입고 · 창고 · 불출</div></div>
-            <div class="kpi"><div class="v">중복 집계 해결</div><div class="k">자재당 대표 상태 1개 기준으로 KPI 집계</div></div>
-          </div>
-        </div>
-        <div class="body">
-          <div class="top"><span class="idx">PROJECT 03</span><span class="cat">MATERIAL MANAGEMENT · MANUFACTURING DX</span></div>
-          <h3 id="p3">FitOut Monitor</h3>
-          <p class="desc">선박 의장자재의 발주부터 불출까지 흐름을 하나의 프로그램에서 관리하는 자재관리 대시보드입니다.</p>
-          <p class="me"><b>MY ROLE</b><span>C# 기반 데이터 연동, 상태 집계 로직 및 대시보드 개발을 전담했습니다.</span></p>
-          <p class="meta">2026.07 – 08 · 한화오션 DX 교육 · TEAM PROJECT</p>
-          <div class="foot">
+      <!-- PROJECT 03 · FITOUT : 집계 로직 개선 -->
+      <article class="card sc rv" style="--c:var(--data)" aria-labelledby="p3">
+        <header class="sh">
+          <p class="pn"><span>PROJECT 03</span>FitOut Monitor<em>2026.07 – 08 · 한화오션 DX 교육 · TEAM · 개발 전담</em></p>
+          <h3 id="p3">중복 집계 문제를 해결해 관리 현황을 정확하게 만들다</h3>
+          <p class="one">선박 의장자재의 발주부터 불출까지 관리 현황을 한 화면에서 확인하는 창고관리 대시보드입니다.</p>
+        </header>
+        <figure class="viz" aria-label="집계 방식 비교: 한 자재가 세 상태에 중복으로 세어지던 방식에서 우선순위로 대표 상태 하나만 세는 방식으로 변경">
+          <svg viewBox="0 0 400 240" aria-hidden="true" font-family="IBM Plex Sans KR, sans-serif">
+            <defs>
+              <marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#ffb547"/></marker>
+              <marker id="a3g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#6dffa8"/></marker>
+            </defs>
+            <g font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1"><text x="8" y="14" fill="#ffb547">BEFORE · 중복 집계</text><text x="214" y="14" fill="#6dffa8">AFTER · 대표 상태 지정</text></g>
+            <path d="M203 24V230" stroke="rgba(63,245,214,.18)"/>
+            <!-- BEFORE -->
+            <rect x="8" y="82" width="58" height="32" rx="6" fill="#071a1d" stroke="#e3fffa"/><text x="37" y="102" text-anchor="middle" fill="#e3fffa" font-size="11.5" font-weight="600">자재 A</text>
+            <g fill="none" stroke="#ffb547" stroke-width="1.3"><path d="M66 98 C84 98 80 44 98 44" marker-end="url(#a3)"/><path d="M66 98H98" marker-end="url(#a3)"/><path d="M66 98 C84 98 80 152 98 152" marker-end="url(#a3)"/></g>
+            <g fill="rgba(255,181,71,.1)" stroke="#ffb547"><rect x="100" y="30" width="92" height="28" rx="5"/><rect x="100" y="84" width="92" height="28" rx="5"/><rect x="100" y="138" width="92" height="28" rx="5"/></g>
+            <g font-size="11" fill="#e3fffa"><text x="110" y="48">입고 지연</text><text x="110" y="102">재고 부족</text><text x="110" y="156">불출 지연</text></g>
+            <g font-size="10" fill="#ffb547" font-family="JetBrains Mono, monospace" text-anchor="end"><text x="186" y="48">+1</text><text x="186" y="102">+1</text><text x="186" y="156">+1</text></g>
+            <rect x="8" y="190" width="186" height="40" rx="7" fill="rgba(255,181,71,.1)" stroke="#ffb547"/>
+            <text x="101" y="208" text-anchor="middle" fill="#ffb547" font-size="12" font-weight="600">KPI 합계 ≠ 관리 대상 수</text>
+            <text x="101" y="223" text-anchor="middle" fill="#b4cfcb" font-size="10">한 자재가 여러 번 세어짐</text>
+            <!-- AFTER -->
+            <rect x="214" y="26" width="58" height="30" rx="6" fill="#071a1d" stroke="#e3fffa"/><text x="243" y="45" text-anchor="middle" fill="#e3fffa" font-size="11.5" font-weight="600">자재 A</text>
+            <path d="M243 56V66" stroke="#6dffa8" stroke-width="1.3" marker-end="url(#a3g)"/>
+            <rect x="214" y="68" width="178" height="70" rx="7" fill="#071a1d" stroke="rgba(109,255,168,.5)"/>
+            <text x="224" y="84" fill="#86aaa4" font-size="10" font-family="JetBrains Mono, monospace" letter-spacing=".5">상태 우선순위 (상세 페이지 기준)</text>
+            <g font-size="10.5" fill="#e3fffa"><text x="224" y="102"><tspan fill="#6dffa8" font-weight="600">1 입고지연</tspan> › 2 불출지연</text><text x="224" y="118">› 3 안전재고부족 › 4 기타</text><text x="224" y="132">› 5 정상</text></g>
+            <path d="M243 138V148" stroke="#6dffa8" stroke-width="1.3" marker-end="url(#a3g)"/>
+            <rect x="214" y="150" width="178" height="30" rx="6" fill="rgba(109,255,168,.14)" stroke="#6dffa8"/>
+            <text x="303" y="169" text-anchor="middle" fill="#e3fffa" font-size="11.5">대표 상태 <tspan fill="#6dffa8" font-weight="600">입고 지연</tspan> 1개만</text>
+            <rect x="214" y="190" width="178" height="40" rx="7" fill="rgba(109,255,168,.1)" stroke="#6dffa8"/>
+            <text x="303" y="208" text-anchor="middle" fill="#6dffa8" font-size="12" font-weight="600">KPI 합계 = 관리 대상 수</text>
+            <text x="303" y="223" text-anchor="middle" fill="#b4cfcb" font-size="10">자재마다 한 번만 세어짐</text>
+          </svg>
+          <figcaption>자재 A는 설명용 예시 · 우선순위 순서는 FitOut 케이스 스터디 기준</figcaption>
+        </figure>
+        <dl class="story">
+          <div><dt>PROBLEM</dt><dd>한 자재가 입고 지연 · 불출 지연 · 재고 부족에 동시에 잡혀 KPI가 중복으로 집계됐습니다.</dd></div>
+          <div><dt>WHY</dt><dd>KPI 합계가 실제 관리 대상 수와 다르면 전체 현황을 믿을 수 없고, 무엇부터 대응할지 정하기 어렵습니다.</dd></div>
+          <div><dt>MY ACTION</dt><dd>정상을 포함한 5개 상태에 업무 영향도 기준 우선순위를 정하고, 자재마다 대표 상태 하나만 부여하도록 집계 로직을 바꿨습니다.</dd></div>
+          <div><dt>RESULT</dt><dd>KPI 합계가 실제 관리 대상 수와 일치하고, 자재별로 먼저 처리할 일을 바로 확인할 수 있게 됐습니다.</dd></div>
+        </dl>
+        <footer class="sf">
+          <a class="thumb" href="fitout/"><img src="img/fitout.jpg" width="1400" height="742" loading="lazy" decoding="async" alt="FitOut Monitor 실제 화면: 선박 의장자재 종합 대시보드"><span>실제 화면</span></a>
+          <ul class="kp">
+            <li><b class="num"><span data-count="32">32</span> Days</b><span>개발 전담 기간</span></li>
+            <li><b>5-Step</b><span>발주 → 입고 → 검수 → 보관 → 불출</span></li>
+            <li><b class="num"><span data-count="4">4</span> Screens</b><span>대시보드 · 입고 · 창고 · 불출</span></li>
+          </ul>
+          <div class="go">
             <ul class="tags"><li class="tag">C#</li><li class="tag">WinForms</li><li class="tag">ClosedXML</li><li class="tag">GDI+</li></ul>
-            <a class="cta" href="fitout/">VIEW CASE STUDY <span aria-hidden="true">→</span></a>
+            <a class="cta" href="fitout/">CASE STUDY · 실제 화면 <span aria-hidden="true">→</span></a>
           </div>
-        </div>
+        </footer>
       </article>
     </div>
   </div>
