@@ -730,15 +730,15 @@ footer{padding-block:24px 40px;color:var(--dim);font-size:.75rem}
       <div class="sh">
         <div class="no"><b>04</b>UI REDESIGN</div>
         <div>
-          <h2>기능별 탭 7개를, 일하는 순서 3단계로</h2>
+          <h2>기능별 탭 7개를, 일하는 순서 3단계 흐름으로 재배치</h2>
           <p>초기 버전은 팀원이 만든 기능이 7개 탭에 하나씩 놓여 있어, 처음 쓰는 사람은 어디서 시작해 어디로 가야 하는지 알기 어려웠습니다. 기능을 새로 만들기보다 이미 있는 기능을 설계자의 업무 순서대로 다시 묶는 쪽을 택했고, 그 화면 구조를 제가 설계하고 구현했습니다. 아래 내용은 초기 버전과 최종 버전의 소스코드와 실제 실행 화면을 비교한 것입니다.</p>
         </div>
       </div>
 
       <div class="rd-metrics" role="list">
-        <div class="metric" role="listitem"><div class="v">7<span class="ar">→</span><span class="ok">3</span></div><div class="k">기능별 탭 → 핵심 업무 단계</div></div>
-        <div class="metric" role="listitem"><div class="v">2<small>줄</small><span class="ar">→</span><span class="ok">1</span><small>줄</small></div><div class="k">상단 내비게이션</div></div>
-        <div class="metric" role="listitem"><div class="v">7<small>개 모듈</small></div><div class="k">코드 주석에 ‘현서’로 표시 · 약 2,300줄</div></div>
+        <div class="metric" role="listitem"><div class="v">3<small>단계</small></div><div class="k">핵심 업무 흐름 · 도면 분석 → 변경 영향 → 경로 개선 (초기 기능별 탭 7개를 재배치)</div></div>
+        <div class="metric" role="listitem"><div class="v">2<small>줄</small><span class="ar">→</span><span class="ok">1</span><small>줄</small></div><div class="k">상단 내비게이션 통합 · 탭 줄과 프로젝트 바를 한 줄로</div></div>
+        <div class="metric" role="listitem"><div class="v">7<small>개 모듈</small></div><div class="k">화면·메뉴 6개 + P&amp;ID 연결 판정 엔진 1개 · 주석에 ‘현서’로 표시된 모듈의 최종 소스 2,292줄</div></div>
         <div class="metric" role="listitem"><div class="v">0<small>줄</small></div><div class="k">계산 엔진 수정 · 기존 엔진을 그대로 연결</div></div>
       </div>
       <p class="foot">초기 버전(FinalProject_ODX)과 최종 버전 소스코드 비교 기준. 계산 엔진 파일(3_engine.js ↔ 04_engine.js)은 두 버전이 동일합니다.</p>
@@ -767,7 +767,7 @@ footer{padding-block:24px 40px;color:var(--dim);font-size:.75rem}
           <button type="button" class="ia-it a key" data-id="a-route" data-from="b-redesign b-result">03 경로 개선 <small>후보 생성 · 좌우 3D 비교 · 적용</small></button>
         </div>
       </div>
-      <p class="foot">오른쪽 항목에 마우스를 올리면 어떤 기존 탭이 합쳐졌는지 보입니다. 숨긴 기존 화면은 고급 설정에서 열 수 있게 남겨 두었습니다. 이후 다른 팀원이 04 생산 도면 탭을 추가했습니다.</p>
+      <p class="foot">오른쪽 항목에 마우스를 올리면 어떤 기존 탭이 합쳐졌는지 보입니다. 숨긴 기존 화면은 고급 설정에서 열 수 있게 남겨 두었습니다. 이후 다른 팀원이 04 생산 도면 탭을 추가했습니다. 탭 개수를 줄인 것이 아니라 구성 기준을 기능에서 업무 순서로 바꾼 것으로, 최종 시연 버전의 상단 탭은 프로젝트 · 01 도면 분석 · 3D · 02 변경 영향 · 03 경로 개선 · 04 생산 도면 · 도움말 7개입니다.</p>
 
       <!-- 상단 내비 비교 -->
       <div class="navcmp">
@@ -797,7 +797,7 @@ footer{padding-block:24px 40px;color:var(--dim);font-size:.75rem}
       </div>
 
       <!-- 담당 모듈 -->
-      <h3 class="rd-sub">코드에 남은 제 이름 · 담당 모듈 7개</h3>
+      <h3 class="rd-sub">코드에 남은 제 이름 · 담당 모듈 7개 (화면·메뉴 6개 + P&amp;ID 연결 판정 엔진 1개)</h3>
       <div class="mods">
         <div class="mod"><span class="file">27_intro.js</span><b>첫 화면</b><p>360° 회전 와이어프레임 LNG선, 마우스 위치로 횡요·종요. 들어갈 때 WebGL 자원을 해제해 본 화면 3D와 충돌하지 않게 함.</p><span class="ln">268줄</span></div>
         <div class="mod"><span class="file">28_workflow.js</span><b>작업 흐름</b><p>3단계와 세부 작업의 진행 상태를 실제 프로그램 상태(업로드 · 배관 · 변경 이력 · 문제)에서만 계산. “지어낸 수치 없음.”</p><span class="ln">204줄</span></div>
